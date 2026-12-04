@@ -26,7 +26,7 @@ Before starting, ensure you have the following installed on your machine:
 ShiftSync uses a local Ollama instance to generate AI-assisted repair hints without sending code to external APIs. You can use any Ollama model you already have downloaded or download one compatible with your machine's hardware specs (RAM/VRAM).
 
 1. **Install Ollama:**
-   - Download and install Ollama from [ollama.com](https://ollama.com).
+   - Download and install Ollama from https://ollama.com
    - Open **Command Prompt (`cmd`)** and verify the installation:
      ```cmd
      ollama --version
@@ -37,9 +37,18 @@ ShiftSync uses a local Ollama instance to generate AI-assisted repair hints with
      ollama list
      ```
    - If you do not have a model yet, pull one that fits your system's memory/GPU specs (code-focused models work best):
-     - **Lightweight (8 GB RAM):** `ollama pull qwen2.5-coder:3b` or `ollama pull llama3.2:3b`
-     - **Standard (16 GB RAM):** `ollama pull qwen2.5-coder:7b` or `ollama pull llama3.1:8b`
-     - **High-Spec (32 GB+ RAM / Dedicated GPU):** `ollama pull qwen2.5-coder:14b`
+     - **Lightweight (8 GB RAM):**
+       ```cmd
+       ollama pull qwen2.5-coder:3b
+       ```
+     - **Standard (16 GB RAM):**
+       ```cmd
+       ollama pull qwen2.5-coder:7b
+       ```
+     - **High-Spec (32 GB+ RAM / Dedicated GPU):**
+       ```cmd
+       ollama pull qwen2.5-coder:14b
+       ```
 3. **Ensure Ollama is Running:**
    - Start the Ollama service if it is not already running in your system tray/background:
      ```cmd
@@ -121,7 +130,10 @@ In this phase, you will identify and fix the seeded integration errors in **`pro
    cd shiftsync-evaluation\problem-set-b
    shiftsync check
    ```
-   *(If `shiftsync` is not recognized, run `node ..\shiftsync-cli\bin\shiftsync.js check` instead.)*
+   If `shiftsync` is not recognized, run this instead:
+   ```cmd
+   node ..\shiftsync-cli\bin\shiftsync.js check
+   ```
 3. Use ShiftSync's AST diagnostics, watch mode, and Ollama-powered AI repair suggestions to locate and resolve the seeded mismatches in `problem-set-b`.
 4. Re-run `shiftsync check` (or save your files in watch mode) until all reported integration errors are resolved.
 5. Return to the timer terminal, stop the timer, and **take a screenshot of the terminal session summary**.
@@ -140,5 +152,8 @@ Send **both** session summary screenshots to the study facilitator:
 
 - **`'cp' is not recognized` or PowerShell execution policy errors:** Make sure you are running commands in **Windows Command Prompt (`cmd`)** and using `copy .env.example .env`.
 - **`ENOENT: no such file or directory ... package.json`:** Only run `npm install` inside `shiftsync-cli`—do not run it inside `shiftsync-evaluation`, `problem-set-a`, or `problem-set-b`.
-- **`shiftsync` is not recognized as an internal or external command:** Run `npm link` inside `shiftsync-cli` using `cmd`, or invoke the CLI directly via `node ..\shiftsync-cli\bin\shiftsync.js check`.
+- **`shiftsync` is not recognized as an internal or external command:** Run `npm link` inside `shiftsync-cli` using `cmd`, or invoke the CLI directly via:
+  ```cmd
+  node ..\shiftsync-cli\bin\shiftsync.js check
+  ```
 - **Ollama connection error in Set-B:** Confirm Ollama is running (`ollama list` returns your pulled models without errors) and verify that `OLLAMA_BASE_URL` in `shiftsync-cli\.env` is set to `http://localhost:11434`.
