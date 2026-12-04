@@ -4,6 +4,8 @@ Welcome to the **ShiftSync Evaluation Study**!
 
 **ShiftSync** is a static-analysis CLI tool designed to detect cross-layer API integration errors across full-stack PERN (PostgreSQL, Express, React, Node.js) codebases—catching mismatches between frontend requests, backend routes/handlers, and database schemas while pairing AST diagnostics with local AI repair suggestions via Ollama (and optional Gemini cloud backup).
 
+> **Disclaimer:** This repository is **not** the official ShiftSync production release—it is an evaluation build configured specifically for research and user-testing purposes only.
+
 In this session, you will debug two full-stack codebases containing seeded cross-layer API integration errors:
 - **Set-A (Manual Debugging):** Debug using your standard workflow and IDE **without** ShiftSync diagnostics.
 - **Set-B (Tool-Assisted Debugging):** Debug using **ShiftSync** and a local **Ollama** LLM (with optional **Gemini** cloud fallback).
