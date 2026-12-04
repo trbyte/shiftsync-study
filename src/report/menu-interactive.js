@@ -650,7 +650,7 @@ async function promptInteractive(firstResult, root, options = {}) {
             const lockedFrame = () =>
                 promptFrame(
                     `Working on #${lockedNum}`,
-                    "Fix it and save · Enter to give up · q to quit",
+                    "Fix it and save · Enter to validate fix (after file save) or to give up · q to quit",
                     columnsNow(),
                 );
 
