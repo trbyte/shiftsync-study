@@ -40,16 +40,20 @@ ShiftSync uses a local Ollama instance by default to generate AI-assisted repair
      ```cmd
      ollama list
      ```
-   - If you do not have a model yet, pull one that fits your system's memory/GPU specs (code-focused models work best):
-     - **Lightweight (8 GB RAM):**
+   - If you do not have a model yet, pull one that fits your system's RAM and GPU VRAM specs:
+     - **Entry-Level (8 GB RAM / Integrated Graphics):**
        ```cmd
-       ollama pull qwen2.5-coder:3b
+       ollama pull qwen3.5:2b
        ```
-     - **Standard (16 GB RAM):**
+     - **Mid-Range (16 GB RAM / 4–6 GB VRAM):**
        ```cmd
-       ollama pull qwen2.5-coder:7b
+       ollama pull qwen3.5:4b
        ```
-     - **High-Spec (32 GB+ RAM / Dedicated GPU):**
+     - **Performance (16–32 GB RAM / 8 GB+ VRAM):**
+       ```cmd
+       ollama pull qwen3.5:9b
+       ```
+     - **High-Spec Workstation (32 GB+ RAM / 12–16 GB+ VRAM):**
        ```cmd
        ollama pull qwen2.5-coder:14b
        ```
