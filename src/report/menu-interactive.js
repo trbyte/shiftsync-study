@@ -665,7 +665,7 @@ async function promptInteractive(firstResult, root, options = {}) {
                 if (!lt) {
                     // Blank Enter: require Participant ID to prevent an accidental double-enter give-up.
                     const confirmId = (await ask(
-                        "Give up? Type your Participant ID to confirm, or press Enter to stay: ",
+                        "Give up? You can no longer fix this issue once you give up. Type your Participant ID to confirm, or press Enter to stay: ",
                     )).trim();
                     if (settled) break; // issue resolved or capped while confirming
                     if (confirmId !== options.mttrCtx._id) {
